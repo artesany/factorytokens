@@ -1,0 +1,49 @@
+<div class="sol-container">
+  <p><strong>Balance:</strong> {{ balance }} SOL</p>
+
+  <div class="wallet-buttons">
+    <button (click)="connectWallet('phantom')">Conectar Phantom</button>
+    <button (click)="connectWallet('solflare')">Conectar Solflare</button>
+    <button (click)="connectWallet('torus')">Conectar Torus</button>
+    <button (click)="disconnectWallet()">Desconectar</button>
+  </div>
+
+  <div class="send-sol">
+    <!-- Destinatario ocupa toda la fila -->
+    <input [(ngModel)]="recipient"
+           placeholder="Destinatario"
+           class="recipient-input"
+           (paste)="onPaste($event)">
+
+    <!-- Cantidad + Botón en la misma fila -->
+    <div class="amount-send">
+      <input [(ngModel)]="amount" type="number" placeholder="Cantidad">
+      <button (click)="sendTransaction()" [disabled]="sending">
+        {{ sending ? 'Enviando...' : 'Enviar SOL' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="airdrop">
+    <button (click)="requestAirdrop()" [disabled]="loadingAirdrop">
+      {{ loadingAirdrop ? 'Solicitando...' : 'Recibir SOL de prueba' }}
+    </button>
+  </div>
+
+  <!-- Historial de transacciones (solo memoria) -->
+  <h3>Historial de transacciones (solo sesión)</h3>
+  <ul class="tx-list">
+    <li *ngFor="let tx of transacciones"
+        [style.backgroundColor]="tx.reciente ? '#d4edda' : 'transparent'"
+        [style.transition]="'background-color 0.5s ease'">
+      {{ tx.from }} → {{ tx.to }} | {{ tx.amount }} SOL | {{ tx.signature }}
+    </li>
+  </ul>
+
+  <!-- Toasts flotantes -->
+  <div class="toast-container">
+    <div *ngFor="let toast of toasts" class="toast">
+      {{ toast.message }}
+    </div>
+  </div>
+</div>

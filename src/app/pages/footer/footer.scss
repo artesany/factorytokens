@@ -1,0 +1,56 @@
+
+
+/* Parte superior: columnas horizontales */
+.footer-top {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Cada columna con links verticales */
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-col a {
+  display: block;
+  color: #ccc;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-col a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Parte inferior: copy alineado a la derecha */
+.footer-bottom {
+  text-align: right;
+  padding: 15px 20px;
+  background: #111;
+  font-size: 14px;
+}
+
+/* Responsive: ocultar columnas extras */
+@media (max-width: 960px) {
+  .footer-top {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .footer-col:nth-child(4),
+  .footer-col:nth-child(5) {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-top {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-col:nth-child(3) {
+    display: none;
+  }
+}

@@ -1,0 +1,29 @@
+<!-- <div class="transactions-container">
+  <h2>Gestión de Transacciones</h2>
+
+  <div *ngIf="loading" class="loading">Cargando transacciones...</div>
+  <div *ngIf="!loading && transactions.length === 0" class="no-transactions">
+    No hay transacciones.
+  </div>
+
+  <ul *ngIf="!loading && pagedTransactions.length > 0">
+    <li *ngFor="let tx of pagedTransactions" class="transaction-item">
+      <span class="tx-hash">{{ tx.hash | shortenHash }}</span>
+      <span class="tx-from">De: {{ tx.from | shortenHash }}</span>
+      <span class="tx-to">→ {{ tx.to | shortenHash }}</span>
+      <span class="tx-amount">({{ tx.amount }} ETH)</span>
+      <span class="tx-status" 
+            [class.success]="tx.status==='confirmed'" 
+            [class.failed]="tx.status==='failed'">
+        {{ tx.status === 'confirmed' ? 'Confirmada' : 'Fallida' }}
+      </span>
+      <span class="tx-date">{{ tx.timestamp | date:'dd/MM/yyyy HH:mm:ss' }}</span>
+    </li>
+  </ul>
+
+  <div class="pagination-controls" *ngIf="transactions.length > pageSize">
+    <button (click)="prevPage()" [disabled]="currentPage===1 || loading">← Anterior</button>
+    <span>Página {{ currentPage }} de {{ totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="currentPage >= totalPages || loading">Siguiente →</button>
+  </div>
+</div> -->

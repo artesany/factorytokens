@@ -1,0 +1,45 @@
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas por defecto */
+  gap: 10px;
+  margin: 0;
+}
+
+/* Cada celda */
+.grid-item {
+  background-color: lightblue;
+  border: 1px solid #ccc;
+  display: flex;
+  justify-content: flex-end; /* alinear a la derecha */
+  align-items: center;
+  min-width: 0; /* evita overflow */
+}
+
+/* Div interno */
+.inner {
+  background: #ffe0e0;
+  flex: 1;              
+  max-width: 480px;     
+  width: 100%;          
+  box-sizing: border-box;
+  text-align: right;
+  overflow-wrap: break-word;
+}
+
+/* Responsivo <=960px: 2 columnas */
+@media (max-width: 960px) {
+  .grid-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsivo <=600px: 1 columna */
+@media (max-width: 768px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+
+  .inner {
+    max-width: 100%; /* se adapta al ancho del móvil */
+  }
+}

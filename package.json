@@ -1,0 +1,64 @@
+{
+  "name": "observable",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test"
+  },
+  "prettier": {
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "^20.2.1",
+    "@angular/cdk": "^20.1.6",
+    "@angular/common": "^20.2.1",
+    "@angular/compiler": "^20.2.1",
+    "@angular/core": "^20.2.1",
+    "@angular/fire": "^20.0.1",
+    "@angular/forms": "^20.2.1",
+    "@angular/material": "^20.1.6",
+    "@angular/platform-browser": "^20.2.1",
+    "@angular/router": "^20.2.1",
+    "@solana/wallet-adapter-base": "^0.9.27",
+    "@solana/wallet-adapter-wallets": "^0.19.37",
+    "@solana/web3.js": "^1.98.4",
+    "@web3auth/ws-embed": "^5.0.22",
+    "@web3modal/standalone": "^2.4.3",
+    "crypto-js": "^4.2.0",
+    "ethers": "^6.15.0",
+    "firebase": "^12.1.0",
+    "public-ip": "^7.0.1",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "web3modal": "^1.9.12",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^20.2.0",
+    "@angular/cli": "^20.2.0",
+    "@angular/compiler-cli": "^20.2.1",
+    "@types/crypto-js": "^4.2.2",
+    "@types/jasmine": "~5.1.0",
+    "@types/node": "^24.3.0",
+    "jasmine-core": "~5.8.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
+    "typescript": "~5.8.2"
+  }
+}

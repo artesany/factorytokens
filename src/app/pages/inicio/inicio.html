@@ -1,0 +1,134 @@
+<div class="cont">
+  <h2>Página de Inicio</h2>
+
+  <!-- Estado de carga inicial -->
+  <div *ngIf="user === undefined" class="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Cargando...</p>
+  </div>
+
+  <!-- Usuario no autenticado -->
+  <div *ngIf="user === null" class="not-authenticated">
+    <div class="auth-card">
+      <h3>Bienvenido</h3>
+      <p>Por favor inicia sesión para continuar</p>
+      <button mat-raised-button color="primary" (click)="login()" class="login-btn">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google" class="google-icon">
+        <span>Login con Google</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Usuario autenticado -->
+  <div *ngIf="user" class="authenticated">
+    <div class="user-info">
+      <img [src]="user.photoURL" alt="Foto de perfil" class="avatar" *ngIf="user.photoURL">
+      <div class="user-details">
+        <p class="welcome">Hola, <strong>{{ user.displayName }}</strong></p>
+        <p class="email">{{ user.email }}</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button mat-raised-button (click)="addItem()" color="accent" class="action-btn">
+        <span class="btn-icon">➕</span>
+        Agregar item
+      </button>
+      <button mat-stroked-button (click)="logout()" color="warn" class="action-btn">
+        <span class="btn-icon">🚪</span>
+        Cerrar sesión
+      </button>
+    </div>
+
+    <!-- Lista de items -->
+    <div class="items-section">
+      <h3>Tus items:</h3>
+      
+      <!-- Contenedor para el async pipe -->
+      <div *ngIf="(items$ | async) as items">
+        
+        <!-- Estado de carga de items -->
+        <div *ngIf="items === null" class="items-loading">
+          <mat-spinner diameter="30"></mat-spinner>
+          <p>Cargando items...</p>
+        </div>
+
+        <!-- Lista vacía -->
+        <div *ngIf="items !== null && items.length === 0" class="no-items">
+          <p>No tienes items aún. ¡Agrega uno!</p>
+        </div>
+
+        <!-- Lista con items -->
+        <ul class="items-list" *ngIf="items !== null && items.length > 0">
+          <li *ngFor="let item of items" class="item-card">
+            <div class="item-content">
+              <span class="item-name">{{ item.name }}</span>
+              <small class="item-id">ID: {{ item.id }}</small>
+            </div>
+            <div class="item-date" *ngIf="item.createdAt">
+              {{ getFormattedDate(item.createdAt) }}
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="container">
+  <div class="right">
+    <div class="inner-right">
+      <mat-card class="example-card" appearance="outlined">
+  <mat-card-header>
+    <div mat-card-avatar class="example-header-image"></div>
+    <mat-card-title>Mr. Tres Pelos</mat-card-title>
+    <mat-card-subtitle class="">Memecoin</mat-card-subtitle>
+  </mat-card-header>
+  <img mat-card-image src="Mr tres pelos.jpeg" alt="Photo of Mr. 3 pelos">
+  <mat-card-content>
+    <p>
+      Descripción: de Mr 3 pelos
+Mr 3 pelos es una memecoin, así que no tienen una utilidad real. Solo tiene como objetivo, formar parte de la Blockchain como cualquier memecoin. 
+¿Donde comprar Mr 3 pelos?
+Directamente aquí o en dextool
+Si la compras aquí podrás comprarla usando cualquier otra cripmoneda, también con usdc y usdt 
+
+Tokenomics
+
+5% para la liquidez
+1% comisión a los holders de Mr. 3 pelos
+Sistema de quema para que el token aumente de precio
+
+Compra 5 tokens $100 cada unos haste acreedor de el 10% de tokens del token más valioso de Token's Factory
+
+Ver próximos personajes de Token's Factory
+    </p>
+  </mat-card-content>
+  <mat-card-actions>
+    <button matButton>LIKE</button>
+    <button matButton>SHARE</button>
+  </mat-card-actions>
+</mat-card>
+
+
+    </div>
+      
+
+    </div>
+    <div class="left-top">
+      <p>us? I
+         ad temporibus facilis laudantium nemo, repudiandae mollitia! Reiciendis laudantium nis
+         i dolor placeat rem blanditiis odit id quae aut eveniet magni quo autem voluptate impedi
+         t soluta molestias veritatis, consequatur odio nam maxime? Labore facere alias sunt 
+         autem consequuntur natus, sequi ex eligendi nisi architecto ratione. Amet, quod magnam.</p>
+
+    </div>
+    <div class="bottom">
+      <p>Autem consequatur a obcaecati, nisi facere suscipit distinctio voluptate asperiores ipsam excepturi maxime. Sequi expedita nihil voluptas velit libero debitis illum molestiae, optio dolorem odit ratione ipsam minima reprehenderit corrupti veniam distinctio fugit, fuga exercitationem. Quas iste minus consequatur cupiditate illo laboriosam maiores aspernatur, eum eius soluta fugit. Quis nulla sit dolorem temporibus sequi, error deserunt veniam officia aut expedita et voluptas placeat quaerat minima illo itaque molestiae. Modi fuga eaque libero est voluptatum ea illum sequi asperiores reprehenderit dignissimos itaque porro, unde doloribus quaerat vero vitae! Necessitatibus alias itaque et, a cupiditate eveniet aut vero porro quaerat, qui ad nulla nam ab aliquid ipsum quisquam deleniti obcaecati ex accusantium, accusamus iusto excepturi? Dolor, voluptas nemo nostrum rerum voluptates hic repellat quasi reprehenderit voluptate! Autem et praesentium, animi, saepe quae ex nobis in officia vero, adipisci iusto? At, possimus hic. Inventore adipisci ducimus tenetur nihil veniam sunt tempore incidunt sint nostrum magnam! Est minima perferendis debitis cupiditate sunt ad ex odit in porro aperiam commodi officia, quia laudantium nihil itaque consequatur fugiat? Autem placeat, rerum corrupti non minus error cum earum in dolores, ducimus, voluptas veniam pariatur beatae saepe quisquam molestiae odit nulla sint tenetur perspiciatis repudiandae porro minima! Laborum?</p>
+    </div>
+  </div>
+
+
+
+

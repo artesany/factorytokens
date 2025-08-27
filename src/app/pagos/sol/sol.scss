@@ -1,0 +1,212 @@
+:host {
+  display: block;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  max-width: 600px;
+}
+
+/* Balance */
+:host p {
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+/* Wallet buttons */
+:host .wallet-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+
+  button {
+    margin: 5px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #0056b3;
+    }
+
+    &:disabled {
+      background-color: adjust-color(#007bff, $lightness: 30%);
+      cursor: not-allowed;
+    }
+  }
+}
+
+/* Inputs y enviar SOL */
+:host .send-sol {
+  display: flex;
+  flex-direction: column; /* Destinatario arriba, cantidad+botón abajo */
+  gap: 10px; /* Separación entre filas */
+  margin-bottom: 15px;
+
+  .recipient-input {
+    width: 100%; /* Ocupa todo el ancho */
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    }
+
+    &::placeholder {
+      color: #999;
+    }
+  }
+
+  .amount-send {
+    display: flex;
+    width: 100%;
+    max-width: 300px;
+
+    input[type="number"] {
+      flex: 1; /* Ocupa todo el espacio disponible */
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px 0 0 6px; /* Solo esquinas izquierdas redondeadas */
+      font-size: 1em;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+      &:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+      }
+
+      &::placeholder {
+        color: #999;
+      }
+    }
+
+    button {
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0; /* Solo esquinas derechas redondeadas */
+      border: none;
+      background-color: #007bff;
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+
+      &:hover {
+        background-color: #0056b3;
+      }
+
+      &:active {
+        transform: scale(0.97);
+      }
+
+      &:disabled {
+        background-color: adjust-color(#007bff, $lightness: 30%);
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+/* Airdrop button */
+:host .airdrop {
+  margin-bottom: 20px;
+
+  button {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #0056b3;
+    }
+
+    &:disabled {
+      background-color: adjust-color(#007bff, $lightness: 30%);
+      cursor: not-allowed;
+    }
+  }
+}
+
+/* Historial de transacciones */
+:host .tx-list {
+  list-style: none;
+  padding: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+
+  li {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.5s ease;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+/* Toasts flotantes */
+:host .toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  .toast {
+    background-color: #343a40;
+    color: white;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    opacity: 0;
+    transform: translateX(100%);
+    animation: slideIn 0.3s forwards, fadeOut 0.3s forwards 3.7s;
+
+    @keyframes slideIn {
+      to {
+        opacity: 0.9;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+    }
+  }
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+  :host .amount-send {
+    flex-direction: column;
+
+    input[type="number"],
+    button {
+      border-radius: 6px;
+      width: 100%;
+    }
+
+    button {
+      margin-top: 5px;
+    }
+  }
+}

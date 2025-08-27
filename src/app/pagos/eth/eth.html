@@ -1,0 +1,88 @@
+<!-- <div class="eth-container">
+  <h2>Wallet Ethereum con MetaMask</h2>
+  
+  <button mat-raised-button color="primary" 
+          (click)="connectWallet()" 
+          [disabled]="loading || walletState().isConnected">
+    {{ loading ? 'Conectando...' : walletState().isConnected ? 'Conectado' : 'Conectar Wallet' }}
+  </button>
+
+  <p class="status-message">{{ statusMessage }}</p>
+
+  <mat-card *ngIf="walletState().isConnected" class="wallet-info">
+    <mat-card-content>
+      <p><b>Dirección:</b> {{ walletState().address | shortenHash }}</p>
+      <p><b>Balance:</b> {{ walletState().balance }} ETH</p>
+    </mat-card-content>
+  </mat-card>
+
+  <div *ngIf="walletState().isConnected" class="tx-section">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Dirección destino</mat-label>
+      <input matInput type="text" [formControl]="toAddress" placeholder="0x...">
+    </mat-form-field>
+
+    <div class="amount-section">
+      <mat-form-field appearance="outline" class="amount-input">
+        <mat-label>Cantidad ETH</mat-label>
+        <input matInput type="number" [formControl]="amountControl" step="0.001" min="0">
+      </mat-form-field>
+      
+      <div class="amount-buttons">
+        <button mat-icon-button (click)="increaseAmount(0.001)" [disabled]="loading">
+          <mat-icon>add</mat-icon>
+        </button>
+        <button mat-icon-button (click)="decreaseAmount(0.001)" [disabled]="loading">
+          <mat-icon>remove</mat-icon>
+        </button>
+        <button mat-button color="accent" (click)="setMaxAmount()" [disabled]="loading">
+          Max
+        </button>
+      </div>
+    </div>
+
+    <mat-card *ngIf="gasEstimation()" class="gas-info">
+      <mat-card-content>
+        <div class="gas-detail">
+          <span>Gas Fee:</span>
+          <span>{{ gasEstimation()?.gasFeeEth }} ETH</span>
+        </div>
+        <div class="gas-detail">
+          <span>Total a pagar:</span>
+          <span>{{ gasEstimation()?.totalToPay }} ETH</span>
+        </div>
+        <div class="gas-detail">
+          <span>Recibirás:</span>
+          <span class="received-amount">{{ gasEstimation()?.adjustedAmount }} ETH</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <button mat-raised-button color="accent" 
+            (click)="sendEth()" 
+            [disabled]="!canSend || loading"
+            class="send-btn">
+      {{ loading ? 'Enviando...' : 'Enviar ETH' }}
+    </button>
+  </div>
+
+  <mat-card *ngIf="transactions.length > 0" class="transaction-history">
+    <mat-card-header>
+      <mat-card-title>Historial de Transacciones</mat-card-title>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div *ngFor="let tx of transactions" class="transaction-item">
+        <span class="tx-hash">{{ tx.hash | shortenHash }}</span>
+        → 
+        <span class="tx-to">{{ tx.to | shortenHash }}</span>
+        <span class="tx-amount">({{ tx.amount }} ETH)</span>
+        <span class="tx-status" 
+              [class.success]="tx.status === 'confirmed'" 
+              [class.failed]="tx.status === 'failed'">
+          {{ tx.status === 'confirmed' ? 'Confirmada' : 'Fallida' }}
+        </span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div> -->

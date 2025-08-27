@@ -1,0 +1,27 @@
+<!-- <div class="admin-container">
+  <h2>Gestión de Transacciones</h2>
+
+  <div *ngIf="transactions.length === 0 && !loading">No hay transacciones.</div>
+  <div *ngIf="loading">Cargando...</div>
+
+  <ul *ngIf="transactions.length > 0">
+    <li *ngFor="let tx of transactions">
+      <span>{{ tx.hash | shortenHash }}</span>
+      <span>De: {{ tx.from | shortenHash }}</span>
+      → 
+      <span>{{ tx.to | shortenHash }}</span>
+      <span>({{ tx.amount }} ETH)</span>
+      <span [class.success]="tx.status==='confirmed'" [class.failed]="tx.status==='failed'">
+        {{ tx.status }}
+      </span>
+      <span>{{ tx.timestamp * 1 | date:'dd/MM/yyyy HH:mm:ss' }}</span>
+    </li>
+  </ul>
+
+  Controles de paginación
+  <div class="pagination">
+    <button (click)="prevPage()" [disabled]="currentPage===1 || loading">← Anterior</button>
+    <span>Página {{ currentPage }}</span>
+    <button (click)="nextPage()" [disabled]="!hasMore || loading">Siguiente →</button>
+  </div>
+</div> -->
